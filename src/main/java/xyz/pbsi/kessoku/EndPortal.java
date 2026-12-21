@@ -14,7 +14,6 @@ public class EndPortal implements Listener {
     @EventHandler
     public void onEndPortalLight(PlayerInteractEvent event)
     {
-        Kessoku.getInstance().getLogger().info("0");
         if(event.getClickedBlock() == null) return;
         if(!(event.getClickedBlock().getType() == Material.END_PORTAL_FRAME && event.getAction().isRightClick())) return;
         double x = event.getClickedBlock().getLocation().getBlockX();
@@ -31,7 +30,6 @@ public class EndPortal implements Listener {
                 }
                 if(scanLine(event.getClickedBlock().getLocation(), true, ScanAxis.X, rowOffset)){
                     tooClose(event);
-                    Kessoku.getInstance().getLogger().info("1");
                     return;
                 }
                 rowOffset = rowOffset + 1;
@@ -47,7 +45,6 @@ public class EndPortal implements Listener {
                 }
                 if(scanLine(event.getClickedBlock().getLocation(), false, ScanAxis.X, rowOffset)){
                     tooClose(event);
-                    Kessoku.getInstance().getLogger().info("2");
                     return;
                 }
                 rowOffset = rowOffset + 1;
@@ -63,7 +60,6 @@ public class EndPortal implements Listener {
                 }
                 if(scanLine(event.getClickedBlock().getLocation(), true, ScanAxis.Z, rowOffset)){
                     tooClose(event);
-                    Kessoku.getInstance().getLogger().info("3");
 
                     return;
                 }
@@ -80,7 +76,6 @@ public class EndPortal implements Listener {
                 }
                 if(scanLine(event.getClickedBlock().getLocation(), false, ScanAxis.Z, rowOffset)){
                     tooClose(event);
-                    Kessoku.getInstance().getLogger().info("4");
                     return;
                 }
                 rowOffset = rowOffset + 1;
@@ -129,7 +124,6 @@ public class EndPortal implements Listener {
             tempLoc.setX(location.getX() + rowOffset);
             for (int i = 0; i < 3; i++) {
                 tempLoc.setZ(location.getZ() + offsetBy);
-                Kessoku.getInstance().getLogger().info(String.valueOf(location.getZ()));
                 if(tempLoc.getBlock().getType() != Material.AIR && tempLoc.getBlock().getType() != Material.END_PORTAL_FRAME)
                     {
                         return true;
@@ -144,7 +138,7 @@ public class EndPortal implements Listener {
         if(event.getPlayer().isOp()) return;
         event.setCancelled(true);
         if(event.getHand() == EquipmentSlot.OFF_HAND) return;
-        event.getPlayer().sendMessage("§8[§cAnti Dupe§8] §cAn item was detected within an §4End Portal§c!");
+        event.getPlayer().sendMessage("§8[§cAnti Dupe§8] §cA block was detected within an §4End Portal§c!");
 
     }
 

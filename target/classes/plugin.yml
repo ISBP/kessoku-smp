@@ -1,9 +1,0 @@
-name: Kessoku
-prefix: Kessoku
-author: pbsi
-website: pbsi.xyz
-version: '1.0.0'
-
-main: xyz.pbsi.kessoku.Kessoku
-api-version: '26.3'
-load: POSTWORLD
