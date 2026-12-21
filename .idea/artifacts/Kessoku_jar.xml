@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="Kessoku:jar">
+    <output-path>$PROJECT_DIR$/../hamper/plugins</output-path>
+    <root id="archive" name="Kessoku.jar">
+      <element id="module-output" name="Kessoku" />
+    </root>
+  </artifact>
+</component>
